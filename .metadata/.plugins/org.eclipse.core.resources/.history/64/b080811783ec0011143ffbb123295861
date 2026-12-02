@@ -1,0 +1,138 @@
+package com.inventory.service;
+
+import java.math.BigDecimal;
+import java.util.List;
+import com.inventory.dao.ProductDAO;
+import com.inventory.dao.ProductDAOImpl;
+import com.inventory.entity.Product;
+import com.inventory.util.HibernateUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+
+public class ProductService {
+	    private final ProductDAO productDAO = new ProductDAOImpl();
+
+	    // Add product
+	    public void addProduct(Product product) {
+	        validateProduct(product);
+	        executeTransaction(em -> {
+	            productDAO.save(product, em);
+	        });
+	    }
+	    
+
+	    // Get all products
+	    public List<Product> getAllProducts() {
+	        EntityManager em = HibernateUtil.getEntityManagerFactory().createEntityManager();
+	        try {
+	            return productDAO.findAll(em);
+	        } finally {
+	            em.close();
+	        }
+	    }
+
+	    
+	    // Get product by ID
+	    public Product getProductById(Long id) {
+	        if (id == null || id <= 0) {
+	            throw new IllegalArgumentException("Invalid product ID");
+	        }
+	        EntityManager em = HibernateUtil.getEntityManagerFactory().createEntityManager();
+	        try {
+	            return productDAO.findById(id, em);
+	        } finally {
+	            em.close();
+	        }
+	    }
+
+	    
+	    // Update product
+	    public void updateProduct(Product product) {
+	        validateProduct(product);
+	        if (product.getId() == null || product.getId() <= 0) {
+	            throw new IllegalArgumentException("Invalid product ID");
+	        }
+	        executeTransaction(em -> {
+	            Product existing = productDAO.findById(
+	                    product.getId(), em
+	            );
+
+	            if (existing == null) {
+	                throw new IllegalArgumentException(
+	                        "Product not found"
+	                );
+	            }
+	            existing.setName(product.getName());
+	            existing.setSku(product.getSku());
+	            existing.setPrice(product.getPrice());
+	            existing.setQuantityInStock(
+	                    product.getQuantityInStock()
+	            );
+	        });
+	    }
+	    
+
+	    // Delete product
+	    public void deleteProduct(Long id) {
+	        if (id == null || id <= 0) {
+	            throw new IllegalArgumentException("Invalid product ID");
+	        }
+	        executeTransaction(em -> {
+	            Product existing = productDAO.findById(id, em);
+	            if (existing == null) {
+	                throw new IllegalArgumentException(
+	                        "Product not found"
+	                );
+	            }
+	            productDAO.delete(id, em);
+	        });
+	    }
+
+	    
+	    // Validate product
+	    private void validateProduct(Product product) {
+	        if (product == null) {
+	            throw new IllegalArgumentException("Product cannot be null");
+	        }
+
+	        if (product.getName() == null || product.getName().trim().isEmpty()) {
+	            throw new IllegalArgumentException("Product name is required");
+	        }
+
+	        if (product.getSku() == null || product.getSku().trim().isEmpty()) {
+	            throw new IllegalArgumentException("SKU is required");
+	        }
+
+	        if (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+	            throw new IllegalArgumentException("Price must be greater than zero");
+	        }
+
+	        if (product.getQuantityInStock() < 0) {
+	            throw new IllegalArgumentException("Quantity cannot be negative");
+	        }
+	    }
+
+	    
+	    // Common transaction handler
+	    private void executeTransaction(TransactionWork work) {
+	        EntityManager em = HibernateUtil.getEntityManagerFactory().createEntityManager();
+	        EntityTransaction tx = em.getTransaction();
+	        try {
+	            tx.begin();
+	            work.execute(em);
+	            tx.commit();
+	        } catch (RuntimeException e) {
+	            if (tx.isActive()) {
+	                tx.rollback();
+	            }
+	            throw e;
+	        } finally {
+	            em.close();
+	        }
+	    }
+
+	    @FunctionalInterface
+	    private interface TransactionWork {
+	        void execute(EntityManager em);
+	    }	
+}

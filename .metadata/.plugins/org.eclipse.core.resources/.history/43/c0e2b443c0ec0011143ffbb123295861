@@ -1,0 +1,65 @@
+package com.inventory.service;
+
+import com.inventory.dao.SupplierDAO;
+import com.inventory.dao.SupplierDAOImpl;
+import com.inventory.entity.Supplier;
+import com.inventory.util.HibernateUtil;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+
+import java.util.List;
+
+public class SupplierService {
+
+    private final SupplierDAO dao = new SupplierDAOImpl();
+
+    public void addSupplier(Supplier supplier) {
+        if (supplier.getName() == null ||
+                supplier.getName().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Supplier name is required"
+            );
+        }
+
+        EntityManager em = HibernateUtil
+                .getEntityManagerFactory()
+                .createEntityManager();
+
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+            dao.save(supplier, em);
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<Supplier> getAllSuppliers() {
+        EntityManager em = HibernateUtil
+                .getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            return dao.findAll(em);
+        } finally {
+            em.close();
+        }
+    }
+
+    public Supplier getSupplier(Long id) {
+        EntityManager em = HibernateUtil
+                .getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            return dao.findById(id, em);
+        } finally {
+            em.close();
+        }
+    }
+}

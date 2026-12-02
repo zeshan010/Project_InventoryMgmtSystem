@@ -1,0 +1,63 @@
+package com.inventory.controller;
+
+import com.inventory.service.AuthService;
+import com.inventory.util.LoggedInUser;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/login")
+public class AuthServlet extends HttpServlet {
+
+    private AuthService authService;
+
+    @Override
+    public void init() {
+        authService = new AuthService();
+    }
+
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.getRequestDispatcher("/WEB-INF/views/login.jsp")
+                .forward(request, response);
+    }
+
+    @Override
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+        LoggedInUser user = authService.login(username, password);
+
+        if (user == null) {
+            request.setAttribute(
+                    "error",
+                    "Invalid username or password."
+            );
+
+            request.getRequestDispatcher("/WEB-INF/views/login.jsp")
+                    .forward(request, response);
+            return;
+        }
+
+        HttpSession session = request.getSession();
+
+        // Prevent session fixation after successful login.
+        request.changeSessionId();
+
+        session.setAttribute("loggedInUser", user);
+
+        response.sendRedirect(
+                request.getContextPath() + "/products"
+        );
+    }
+}

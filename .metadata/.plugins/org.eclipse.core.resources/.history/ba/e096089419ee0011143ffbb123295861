@@ -1,0 +1,142 @@
+package com.inventory.service;
+
+import com.inventory.entity.AppUser;
+import com.inventory.entity.UserRole;
+import com.inventory.util.HibernateUtil;
+import com.inventory.util.LoggedInUser;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+
+import org.mindrot.jbcrypt.BCrypt;
+
+public class AuthService {
+
+    public LoggedInUser login(String username, String password) {
+        if (username == null || password == null) {
+            return null;
+        }
+
+        username = username.trim();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            return null;
+        }
+
+        EntityManager em = HibernateUtil.getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            AppUser user = em.createQuery(
+                    "SELECT u FROM AppUser u WHERE u.username = :username",
+                    AppUser.class
+            )
+            .setParameter("username", username)
+            .getResultStream()
+            .findFirst()
+            .orElse(null);
+
+            if (user == null || !user.isActive()) {
+                return null;
+            }
+
+            boolean passwordMatches = BCrypt.checkpw(
+                    password,
+                    user.getPasswordHash()
+            );
+
+            if (!passwordMatches) {
+                return null;
+            }
+
+            return new LoggedInUser(
+                    user.getId(),
+                    user.getUsername(),
+                    user.getRole()
+            );
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public boolean hasUsers() {
+        EntityManager em = HibernateUtil.getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            Long count = em.createQuery(
+                    "SELECT COUNT(u) FROM AppUser u",
+                    Long.class
+            ).getSingleResult();
+
+            return count > 0;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void createFirstAdmin(String username, String password) {
+        if (username == null || password == null) {
+            throw new IllegalArgumentException("Username and password are required.");
+        }
+
+        username = username.trim();
+
+        if (username.length() < 3 || username.length() > 50) {
+            throw new IllegalArgumentException(
+                    "Username must be between 3 and 50 characters."
+            );
+        }
+
+        if (password.length() < 12) {
+            throw new IllegalArgumentException(
+                    "Password must be at least 12 characters."
+            );
+        }
+
+        EntityManager em = HibernateUtil.getEntityManagerFactory()
+                .createEntityManager();
+
+        EntityTransaction tx = em.getTransaction();
+
+        try {
+            tx.begin();
+
+            Long count = em.createQuery(
+                    "SELECT COUNT(u) FROM AppUser u",
+                    Long.class
+            ).getSingleResult();
+
+            if (count > 0) {
+                throw new IllegalStateException(
+                        "An administrator has already been created."
+                );
+            }
+
+            String hash = BCrypt.hashpw(
+                    password,
+                    BCrypt.gensalt(12)
+            );
+
+            AppUser admin = new AppUser(
+                    username,
+                    hash,
+                    UserRole.ADMIN
+            );
+
+            em.persist(admin);
+            tx.commit();
+
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+}

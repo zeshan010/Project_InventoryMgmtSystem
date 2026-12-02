@@ -1,0 +1,5 @@
+INDEX VERSION 1.134
+C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\76942493.index
+\InventoryMgmtSystem\src\main\java
+C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3360244732.index
+\InventoryMgmtSystem\src\main\resources
