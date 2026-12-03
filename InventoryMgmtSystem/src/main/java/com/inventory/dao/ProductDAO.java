@@ -3,6 +3,7 @@ package com.inventory.dao;
 import java.util.List;
 import com.inventory.entity.Product;
 import jakarta.persistence.EntityManager;
+import com.inventory.util.ProductPage;
 
 public interface ProductDAO {
     // Save product
@@ -19,4 +20,16 @@ public interface ProductDAO {
 
     // Delete product
     void delete(Long id, EntityManager em);
+    
+    // Search product
+    ProductPage searchProducts(
+            String keyword,
+            Long categoryId,
+            Long supplierId,
+            String stockStatus,
+            String sortBy,
+            String sortDirection,
+            int page,
+            int pageSize
+    );
 }

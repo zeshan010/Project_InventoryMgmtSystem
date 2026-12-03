@@ -1,9 +1,9 @@
-<%@ page contentType="text/html;charset=UTF-8" isELIgnored="false" %>
+
+<%@ page contentType="text/html;charset=UTF-8" language="java" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
     <title>Product Management</title>
@@ -14,7 +14,6 @@
 
 <body class="bg-light">
 
-<!-- Navigation Bar -->
 <!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
@@ -34,60 +33,57 @@
                 aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             <ul class="navbar-nav me-auto">
 
-                <!-- Dashboard Link -->
                 <li class="nav-item">
                     <a href="${pageContext.request.contextPath}/dashboard"
-                       class="btn btn-outline-primary">
+                       class="nav-link">
                         Dashboard
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="${pageContext.request.contextPath}/products">
+                    <a href="${pageContext.request.contextPath}/products"
+                       class="nav-link active"
+                       aria-current="page">
                         Products
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="${pageContext.request.contextPath}/categories">
+                    <a href="${pageContext.request.contextPath}/categories"
+                       class="nav-link">
                         Categories
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="${pageContext.request.contextPath}/stock">
+                    <a href="${pageContext.request.contextPath}/stock"
+                       class="nav-link">
                         Stock
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link active"
-                       aria-current="page"
-                       href="${pageContext.request.contextPath}/suppliers">
-                        Suppliers
                     </a>
                 </li>
 
             </ul>
 
-            <!-- Display Logged-in User -->
+            <!-- Logged-in User -->
             <c:if test="${not empty sessionScope.loggedInUser}">
 
                 <span class="navbar-text me-3">
+
                     Signed in as
+
                     <strong>
                         <c:out value="${sessionScope.loggedInUser.username}"/>
                     </strong>
+
                     (<c:out value="${sessionScope.loggedInUser.role}"/>)
+
                 </span>
 
             </c:if>
@@ -98,52 +94,307 @@
                   class="d-inline">
 
                 <button type="submit"
-                        class="btn btn-outline-secondary">
+                        class="btn btn-outline-light">
                     Logout
                 </button>
 
             </form>
 
         </div>
+
     </div>
+
 </nav>
 
-<div class="container mt-5">
 
+<div class="container-fluid p-4">
+
+    <!-- Page Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <h2>Product Management</h2>
 
-        <a href="${pageContext.request.contextPath}/products?action=new"
-           class="btn btn-primary">
-            Add Product
-        </a>
+        <div>
+
+            <a href="${pageContext.request.contextPath}/dashboard"
+               class="btn btn-outline-secondary">
+                Dashboard
+            </a>
+
+            <a href="${pageContext.request.contextPath}/stock"
+               class="btn btn-outline-primary">
+                Stock Management
+            </a>
+
+            <c:if test="${sessionScope.loggedInUser.role == 'ADMIN'}">
+
+                <a href="${pageContext.request.contextPath}/products?action=new"
+                   class="btn btn-success">
+                    Add Product
+                </a>
+
+            </c:if>
+
+        </div>
 
     </div>
 
-    <!-- Success message -->
+
+    <!-- Success Messages -->
+
     <c:if test="${param.success == 'true'}">
+
         <div class="alert alert-success">
             Product saved successfully!
         </div>
+
     </c:if>
 
-    <!-- Delete message -->
     <c:if test="${param.deleted == 'true'}">
+
         <div class="alert alert-success">
             Product deleted successfully!
         </div>
+
     </c:if>
 
-    <div class="card shadow-sm">
+
+    <!-- Search and Filters -->
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Search and Filter Products
+        </div>
 
         <div class="card-body">
 
-            <div class="table-responsive">
+            <form method="get"
+                  action="${pageContext.request.contextPath}/products">
 
-                <table class="table table-bordered table-hover">
+                <div class="row g-3">
 
-                    <thead class="table-dark">
+                    <!-- Keyword -->
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Search Name / SKU
+                        </label>
+
+                        <input type="text"
+                               name="keyword"
+                               class="form-control"
+                               value="<c:out value='${keyword}'/>"
+                               placeholder="Enter product name or SKU">
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Category
+                        </label>
+
+                        <select name="categoryId" class="form-select">
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            <c:forEach var="category" items="${categories}">
+
+                                <option value="${category.id}"
+                                    <c:if test="${selectedCategoryId == category.id}">
+                                        selected
+                                    </c:if>>
+
+                                    <c:out value="${category.name}"/>
+
+                                </option>
+
+                            </c:forEach>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Supplier -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Supplier
+                        </label>
+
+                        <select name="supplierId" class="form-select">
+
+                            <option value="">
+                                All Suppliers
+                            </option>
+
+                            <c:forEach var="supplier" items="${suppliers}">
+
+                                <option value="${supplier.id}"
+                                    <c:if test="${selectedSupplierId == supplier.id}">
+                                        selected
+                                    </c:if>>
+
+                                    <c:out value="${supplier.name}"/>
+
+                                </option>
+
+                            </c:forEach>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Stock Status -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Stock Status
+                        </label>
+
+                        <select name="stockStatus" class="form-select">
+
+                            <option value="ALL"
+                                ${stockStatus == 'ALL' ? 'selected' : ''}>
+                                All
+                            </option>
+
+                            <option value="IN_STOCK"
+                                ${stockStatus == 'IN_STOCK' ? 'selected' : ''}>
+                                In Stock
+                            </option>
+
+                            <option value="LOW"
+                                ${stockStatus == 'LOW' ? 'selected' : ''}>
+                                Low Stock
+                            </option>
+
+                            <option value="OUT"
+                                ${stockStatus == 'OUT' ? 'selected' : ''}>
+                                Out of Stock
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Sort By -->
+                    <div class="col-md-1">
+
+                        <label class="form-label">
+                            Sort By
+                        </label>
+
+                        <select name="sortBy" class="form-select">
+
+                            <option value="id"
+                                ${sortBy == 'id' ? 'selected' : ''}>
+                                ID
+                            </option>
+
+                            <option value="name"
+                                ${sortBy == 'name' ? 'selected' : ''}>
+                                Name
+                            </option>
+
+                            <option value="sku"
+                                ${sortBy == 'sku' ? 'selected' : ''}>
+                                SKU
+                            </option>
+
+                            <option value="price"
+                                ${sortBy == 'price' ? 'selected' : ''}>
+                                Price
+                            </option>
+
+                            <option value="quantity"
+                                ${sortBy == 'quantity' ? 'selected' : ''}>
+                                Quantity
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Sort Direction -->
+                    <div class="col-md-2">
+
+                        <label class="form-label">
+                            Direction
+                        </label>
+
+                        <select name="sortDirection" class="form-select">
+
+                            <option value="ASC"
+                                ${sortDirection == 'ASC' ? 'selected' : ''}>
+                                Ascending
+                            </option>
+
+                            <option value="DESC"
+                                ${sortDirection == 'DESC' ? 'selected' : ''}>
+                                Descending
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Filter Buttons -->
+                <div class="mt-3">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <a href="${pageContext.request.contextPath}/products"
+                       class="btn btn-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Product Table -->
+
+    <div class="card">
+
+        <div class="card-header d-flex justify-content-between">
+
+            <strong>Products</strong>
+
+            <span>
+                Total matching products:
+                <strong>${productPage.totalItems}</strong>
+            </span>
+
+        </div>
+
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
@@ -151,79 +402,112 @@
                         <th>Category</th>
                         <th>Supplier</th>
                         <th>Price</th>
-                        <th>Quantity</th>
+                        <th>Stock</th>
                         <th>Actions</th>
                     </tr>
-                    </thead>
 
-                    <tbody>
+                </thead>
 
-                    <c:forEach var="product" items="${products}">
+
+                <tbody>
+
+                    <c:forEach var="product"
+                               items="${productPage.products}">
 
                         <tr>
 
-                            <!-- Product ID -->
                             <td>
                                 <c:out value="${product.id}"/>
                             </td>
 
-                            <!-- Product Name -->
                             <td>
                                 <c:out value="${product.name}"/>
                             </td>
 
-                            <!-- SKU -->
                             <td>
                                 <c:out value="${product.sku}"/>
                             </td>
 
-                            <!-- Category -->
                             <td>
                                 <c:out value="${product.category.name}"/>
                             </td>
 
-                            <!-- Supplier -->
                             <td>
                                 <c:out value="${product.supplier.name}"/>
                             </td>
 
-                            <!-- Price -->
                             <td>
                                 ₹<c:out value="${product.price}"/>
                             </td>
 
-                            <!-- Quantity -->
+
+                            <!-- Stock Status -->
                             <td>
-                                <c:out value="${product.quantityInStock}"/>
+
+                                <c:choose>
+
+                                    <c:when test="${product.quantityInStock == 0}">
+
+                                        <span class="badge bg-danger">
+                                            Out of Stock
+                                        </span>
+
+                                    </c:when>
+
+                                    <c:when test="${product.quantityInStock <= 10}">
+
+                                        <span class="badge bg-warning text-dark">
+                                            ${product.quantityInStock}
+                                        </span>
+
+                                    </c:when>
+
+                                    <c:otherwise>
+
+                                        <span class="badge bg-success">
+                                            ${product.quantityInStock}
+                                        </span>
+
+                                    </c:otherwise>
+
+                                </c:choose>
+
                             </td>
+
 
                             <!-- Actions -->
                             <td>
 
-                                <a href="${pageContext.request.contextPath}/products?action=edit&id=${product.id}"
-                                   class="btn btn-warning btn-sm">
-                                    Edit
-                                </a>
+                                <c:if test="${sessionScope.loggedInUser.role == 'ADMIN'}">
 
-                                <form action="${pageContext.request.contextPath}/products"
-                                      method="post"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                    <a href="${pageContext.request.contextPath}/products?action=edit&id=${product.id}"
+                                       class="btn btn-sm btn-warning">
+                                        Edit
+                                    </a>
 
-                                    <input type="hidden"
-                                           name="action"
-                                           value="delete">
+                                    <form method="post"
+                                          action="${pageContext.request.contextPath}/products"
+                                          class="d-inline">
 
-                                    <input type="hidden"
-                                           name="id"
-                                           value="${product.id}">
+                                        <input type="hidden"
+                                               name="action"
+                                               value="delete">
 
-                                    <button type="submit"
-                                            class="btn btn-danger btn-sm">
-                                        Delete
-                                    </button>
+                                        <input type="hidden"
+                                               name="id"
+                                               value="${product.id}">
 
-                                </form>
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Delete this product?')">
+
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </c:if>
 
                             </td>
 
@@ -231,27 +515,144 @@
 
                     </c:forEach>
 
-                    <!-- Empty product list -->
-                    <c:if test="${empty products}">
+
+                    <!-- Empty Product List -->
+                    <c:if test="${empty productPage.products}">
+
                         <tr>
+
                             <td colspan="8" class="text-center">
+
                                 No products found.
+
                             </td>
+
                         </tr>
+
                     </c:if>
 
-                    </tbody>
+                </tbody>
 
-                </table>
+            </table>
+
+        </div>
+
+
+        <!-- Pagination -->
+        <div class="card-footer">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <span>
+
+                    Page ${productPage.currentPage}
+                    of ${productPage.totalPages}
+
+                </span>
+
+
+                <div>
+
+                    <!-- Previous Page URL -->
+                    <c:url var="previousUrl" value="/products">
+
+                        <c:param name="keyword" value="${keyword}"/>
+                        <c:param name="categoryId" value="${selectedCategoryId}"/>
+                        <c:param name="supplierId" value="${selectedSupplierId}"/>
+                        <c:param name="stockStatus" value="${stockStatus}"/>
+                        <c:param name="sortBy" value="${sortBy}"/>
+                        <c:param name="sortDirection" value="${sortDirection}"/>
+
+                        <c:param name="page"
+                                 value="${productPage.currentPage - 1}"/>
+
+                    </c:url>
+
+
+                    <!-- Next Page URL -->
+                    <c:url var="nextUrl" value="/products">
+
+                        <c:param name="keyword" value="${keyword}"/>
+                        <c:param name="categoryId" value="${selectedCategoryId}"/>
+                        <c:param name="supplierId" value="${selectedSupplierId}"/>
+                        <c:param name="stockStatus" value="${stockStatus}"/>
+                        <c:param name="sortBy" value="${sortBy}"/>
+                        <c:param name="sortDirection" value="${sortDirection}"/>
+
+                        <c:param name="page"
+                                 value="${productPage.currentPage + 1}"/>
+
+                    </c:url>
+
+
+                    <!-- Previous Button -->
+                    <c:choose>
+
+                        <c:when test="${productPage.hasPrevious}">
+
+                            <a href="${previousUrl}"
+                               class="btn btn-outline-primary">
+
+                                Previous
+
+                            </a>
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <button class="btn btn-outline-secondary"
+                                    disabled>
+
+                                Previous
+
+                            </button>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+
+                    <!-- Next Button -->
+                    <c:choose>
+
+                        <c:when test="${productPage.hasNext}">
+
+                            <a href="${nextUrl}"
+                               class="btn btn-outline-primary">
+
+                                Next
+
+                            </a>
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <button class="btn btn-outline-secondary"
+                                    disabled>
+
+                                Next
+
+                            </button>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                </div>
 
             </div>
 
         </div>
+
     </div>
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
 
 </body>
 </html>
