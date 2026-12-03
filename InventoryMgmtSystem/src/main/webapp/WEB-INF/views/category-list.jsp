@@ -1,4 +1,3 @@
-
 <%@ page language="java"
          contentType="text/html;charset=UTF-8"
          pageEncoding="UTF-8"
@@ -18,8 +17,10 @@
 <body class="bg-light">
 
 <!-- Navigation Bar -->
+<!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
+
+    <div class="container-fluid">
 
         <a class="navbar-brand"
            href="${pageContext.request.contextPath}/products">
@@ -41,6 +42,14 @@
 
             <ul class="navbar-nav me-auto">
 
+                <!-- Dashboard Link -->
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/dashboard"
+                       class="btn btn-outline-primary">
+                        Dashboard
+                    </a>
+                </li>
+
                 <li class="nav-item">
                     <a class="nav-link"
                        href="${pageContext.request.contextPath}/products">
@@ -49,7 +58,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link active"
+                    <a class="nav-link"
                        href="${pageContext.request.contextPath}/categories">
                         Categories
                     </a>
@@ -62,10 +71,19 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       aria-current="page"
+                       href="${pageContext.request.contextPath}/suppliers">
+                        Suppliers
+                    </a>
+                </li>
+
             </ul>
 
             <!-- Display Logged-in User -->
             <c:if test="${not empty sessionScope.loggedInUser}">
+
                 <span class="navbar-text me-3">
                     Signed in as
                     <strong>
@@ -73,16 +91,21 @@
                     </strong>
                     (<c:out value="${sessionScope.loggedInUser.role}"/>)
                 </span>
+
             </c:if>
-            
+
+            <!-- Logout -->
             <form method="post"
-			      action="${pageContext.request.contextPath}/logout"
-			      class="d-inline">
-			
-			    <button type="submit" class="btn btn-outline-secondary">
-			        Logout
-			    </button>
-			</form>
+                  action="${pageContext.request.contextPath}/logout"
+                  class="d-inline">
+
+                <button type="submit"
+                        class="btn btn-outline-secondary">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
     </div>
 </nav>

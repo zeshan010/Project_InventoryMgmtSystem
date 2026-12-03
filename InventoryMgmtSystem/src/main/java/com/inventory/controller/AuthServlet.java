@@ -87,7 +87,7 @@ public class AuthServlet extends HttpServlet {
         session.setAttribute("loggedInUser", user);
 
         response.sendRedirect(
-                request.getContextPath() + "/products"
+                request.getContextPath() + "/dashboard"
         );
     }
 }

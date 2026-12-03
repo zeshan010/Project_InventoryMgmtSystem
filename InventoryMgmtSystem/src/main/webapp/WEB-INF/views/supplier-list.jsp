@@ -1,4 +1,3 @@
-
 <%@ page language="java"
          contentType="text/html;charset=UTF-8"
          pageEncoding="UTF-8"
@@ -12,7 +11,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Supplier Management</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -23,6 +21,7 @@
 
 <!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
     <div class="container-fluid">
 
         <a class="navbar-brand"
@@ -37,12 +36,21 @@
                 aria-controls="mainNavbar"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             <ul class="navbar-nav me-auto">
+
+                <!-- Dashboard Link -->
+                <li class="nav-item">
+                    <a href="${pageContext.request.contextPath}/dashboard"
+                       class="btn btn-outline-primary">
+                        Dashboard
+                    </a>
+                </li>
 
                 <li class="nav-item">
                     <a class="nav-link"
@@ -77,6 +85,7 @@
 
             <!-- Display Logged-in User -->
             <c:if test="${not empty sessionScope.loggedInUser}">
+
                 <span class="navbar-text me-3">
                     Signed in as
                     <strong>
@@ -84,20 +93,25 @@
                     </strong>
                     (<c:out value="${sessionScope.loggedInUser.role}"/>)
                 </span>
+
             </c:if>
-            
+
+            <!-- Logout -->
             <form method="post"
-			      action="${pageContext.request.contextPath}/logout"
-			      class="d-inline">
-			
-			    <button type="submit" class="btn btn-outline-secondary">
-			        Logout
-			    </button>
-			</form>
+                  action="${pageContext.request.contextPath}/logout"
+                  class="d-inline">
+
+                <button type="submit"
+                        class="btn btn-outline-secondary">
+                    Logout
+                </button>
+
+            </form>
 
         </div>
     </div>
 </nav>
+
 
 <div class="container mt-4">
 
@@ -114,6 +128,7 @@
                   method="post">
 
                 <div class="mb-3">
+
                     <label for="name" class="form-label">
                         Supplier Name
                     </label>
@@ -124,9 +139,11 @@
                            class="form-control"
                            maxlength="100"
                            required>
+
                 </div>
 
                 <div class="mb-3">
+
                     <label for="email" class="form-label">
                         Email
                     </label>
@@ -136,9 +153,11 @@
                            name="email"
                            class="form-control"
                            maxlength="100">
+
                 </div>
 
                 <div class="mb-3">
+
                     <label for="phone" class="form-label">
                         Phone
                     </label>
@@ -148,6 +167,7 @@
                            name="phone"
                            class="form-control"
                            maxlength="20">
+
                 </div>
 
                 <button type="submit" class="btn btn-primary">
@@ -159,12 +179,14 @@
         </div>
     </div>
 
+
     <!-- Supplier List -->
     <div class="table-responsive">
 
         <table class="table table-bordered table-striped table-hover bg-white">
 
             <thead class="table-dark">
+
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
@@ -172,6 +194,7 @@
                     <th>Phone</th>
                     <th>Action</th>
                 </tr>
+
             </thead>
 
             <tbody>
@@ -179,6 +202,7 @@
                 <c:forEach var="supplier" items="${suppliers}">
 
                     <tr>
+
                         <td>
                             <c:out value="${supplier.id}"/>
                         </td>
@@ -196,6 +220,7 @@
                         </td>
 
                         <td>
+
                             <form action="${pageContext.request.contextPath}/suppliers"
                                   method="post"
                                   onsubmit="return confirm('Delete supplier?');">
@@ -214,17 +239,24 @@
                                 </button>
 
                             </form>
+
                         </td>
+
                     </tr>
 
                 </c:forEach>
 
                 <c:if test="${empty suppliers}">
+
                     <tr>
-                        <td colspan="5" class="text-center text-muted">
+
+                        <td colspan="5"
+                            class="text-center text-muted">
                             No suppliers found.
                         </td>
+
                     </tr>
+
                 </c:if>
 
             </tbody>
@@ -233,6 +265,8 @@
 
     </div>
 
+
+    <!-- Back to Products -->
     <a href="${pageContext.request.contextPath}/products"
        class="btn btn-secondary mt-3">
         Back to Products
@@ -240,7 +274,9 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
 
 </body>
 </html>
