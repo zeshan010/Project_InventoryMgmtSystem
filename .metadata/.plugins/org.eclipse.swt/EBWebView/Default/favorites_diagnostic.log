@@ -136,3 +136,43 @@
 2026-12-03 11:17:34.884: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-03 11:17:34.884: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-03 11:19:58.728: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-03 14:59:01.179: [INFO] CurrentProfilePath: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-03 14:59:01.180: [INFO] Profiles total count: 1
+2026-12-03 14:59:01.180: [INFO] Profile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-03 14:59:01.180: [INFO] LastUsedProfileDir: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-03 14:59:01.180: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-03 14:59:01.180: [INFO] OnDoneLoading sync enabled: 0
+2026-12-03 14:59:01.180: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-03 14:59:01.180: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-03 14:59:01.180: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-03 14:59:47.646: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 08:36:18.832: [INFO] CurrentProfilePath: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 08:36:18.832: [INFO] Profiles total count: 1
+2026-12-04 08:36:18.832: [INFO] Profile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 08:36:18.832: [INFO] LastUsedProfileDir: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 08:36:18.832: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 08:36:18.832: [INFO] OnDoneLoading sync enabled: 0
+2026-12-04 08:36:18.832: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-04 08:36:18.832: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-04 08:36:18.832: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 08:37:08.974: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 11:36:54.782: [INFO] CurrentProfilePath: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 11:36:54.782: [INFO] Profiles total count: 1
+2026-12-04 11:36:54.783: [INFO] Profile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 11:36:54.783: [INFO] LastUsedProfileDir: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 11:36:54.783: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 11:36:54.783: [INFO] OnDoneLoading sync enabled: 0
+2026-12-04 11:36:54.783: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-04 11:36:54.783: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-04 11:36:54.783: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 11:37:15.000: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 11:42:18.666: [INFO] CurrentProfilePath: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 11:42:18.666: [INFO] Profiles total count: 1
+2026-12-04 11:42:18.667: [INFO] Profile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 11:42:18.667: [INFO] LastUsedProfileDir: C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-04 11:42:18.667: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\Zeeshan\OneDrive\Desktop\IMS\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-11-28T23:26:29.214Z
+2026-12-04 11:42:18.667: [INFO] OnDoneLoading sync enabled: 0
+2026-12-04 11:42:18.667: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-04 11:42:18.667: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-04 11:42:18.667: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-04 11:56:57.746: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

@@ -26,6 +26,7 @@ public class AuthFilter implements Filter {
                 (HttpServletResponse) servletResponse;
 
         String contextPath = request.getContextPath();
+
         String path = request.getRequestURI()
                 .substring(contextPath.length());
 
@@ -54,7 +55,8 @@ public class AuthFilter implements Filter {
         // ADMIN-only management pages.
         boolean adminOnlyPage =
                 path.equals("/categories")
-                || path.equals("/suppliers");
+                || path.equals("/suppliers")
+                || path.equals("/purchases");
 
         // Product creation/editing/deletion is ADMIN-only.
         boolean productWrite =
@@ -68,6 +70,7 @@ public class AuthFilter implements Filter {
                     HttpServletResponse.SC_FORBIDDEN,
                     "You do not have permission to perform this action."
             );
+
             return;
         }
 
@@ -75,6 +78,7 @@ public class AuthFilter implements Filter {
     }
 
     private boolean isProductWriteRequest(HttpServletRequest request) {
+
         String method = request.getMethod();
 
         if ("POST".equalsIgnoreCase(method)) {

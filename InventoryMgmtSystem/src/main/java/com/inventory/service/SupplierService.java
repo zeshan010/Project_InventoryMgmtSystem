@@ -1,4 +1,3 @@
-
 package com.inventory.service;
 
 import com.inventory.dao.SupplierDAO;
@@ -18,7 +17,7 @@ public class SupplierService {
     public void addSupplier(Supplier supplier) {
 
         if (supplier.getName() == null ||
-                supplier.getName().isBlank()) {
+                supplier.getName().trim().isEmpty()) {
 
             throw new IllegalArgumentException(
                     "Supplier name is required"
@@ -39,7 +38,11 @@ public class SupplierService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {
@@ -82,7 +85,8 @@ public class SupplierService {
             String email,
             String phone) {
 
-        if (name == null || name.isBlank()) {
+        if (name == null || name.trim().isEmpty()) {
+
             throw new IllegalArgumentException(
                     "Supplier name is required"
             );
@@ -112,7 +116,11 @@ public class SupplierService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {
@@ -151,7 +159,11 @@ public class SupplierService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {

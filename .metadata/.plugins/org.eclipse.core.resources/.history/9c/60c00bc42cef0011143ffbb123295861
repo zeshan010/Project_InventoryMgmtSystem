@@ -1,0 +1,72 @@
+package com.inventory.service;
+
+import com.inventory.entity.Customer;
+import com.inventory.util.HibernateUtil;
+
+import jakarta.persistence.EntityManager;
+
+import java.util.List;
+
+public class CustomerService {
+
+    public List<Customer> findAllCustomers() {
+        EntityManager em = HibernateUtil.getEntityManagerFactory()
+                .createEntityManager();
+
+        try {
+            return em.createQuery(
+                    "SELECT c FROM Customer c ORDER BY c.name",
+                    Customer.class
+            ).getResultList();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void addCustomer(
+            String name,
+            String phone,
+            String email,
+            String address) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Customer name is required."
+            );
+        }
+
+        if (name.length() > 100) {
+            throw new IllegalArgumentException(
+                    "Customer name is too long."
+            );
+        }
+
+        EntityManager em = HibernateUtil.getEntityManagerFactory()
+                .createEntityManager();
+
+        var tx = em.getTransaction();
+
+        try {
+            tx.begin();
+
+            em.persist(new Customer(
+                    name.trim(),
+                    phone,
+                    email,
+                    address
+            ));
+
+            tx.commit();
+
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+}

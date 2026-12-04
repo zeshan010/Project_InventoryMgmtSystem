@@ -18,7 +18,7 @@ public class CategoryService {
     public void addCategory(Category category) {
 
         if (category.getName() == null ||
-                category.getName().isBlank()) {
+                category.getName().trim().isEmpty()) {
 
             throw new IllegalArgumentException(
                     "Category name is required"
@@ -39,7 +39,11 @@ public class CategoryService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {
@@ -81,7 +85,8 @@ public class CategoryService {
             String name,
             String description) {
 
-        if (name == null || name.isBlank()) {
+        if (name == null || name.trim().isEmpty()) {
+
             throw new IllegalArgumentException(
                     "Category name is required"
             );
@@ -110,7 +115,11 @@ public class CategoryService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {
@@ -149,7 +158,11 @@ public class CategoryService {
             tx.commit();
 
         } catch (RuntimeException e) {
-            if (tx.isActive()) tx.rollback();
+
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+
             throw e;
 
         } finally {

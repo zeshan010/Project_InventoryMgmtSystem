@@ -12,7 +12,12 @@
 		<class>com.inventory.entity.Supplier</class>
 		<class>com.inventory.entity.StockTransaction</class>
 		<class>com.inventory.entity.AppUser</class>
-		
+		<class>com.inventory.entity.Customer</class>
+		<class>com.inventory.entity.PurchaseOrder</class>
+		<class>com.inventory.entity.PurchaseOrderItem</class>
+		<class>com.inventory.entity.SalesOrder</class>
+		<class>com.inventory.entity.SalesOrderItem</class>
+				
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"
 				value="com.mysql.cj.jdbc.Driver" />

@@ -1,17 +1,22 @@
+
 package com.inventory.controller;
 
 import com.inventory.entity.Product;
 import com.inventory.entity.Category;
 import com.inventory.entity.Supplier;
+
 import com.inventory.service.ProductService;
 import com.inventory.service.CategoryService;
 import com.inventory.service.SupplierService;
+
 import com.inventory.util.ProductPage;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 
@@ -54,7 +59,6 @@ public class ProductServlet extends HttpServlet {
             }
 
             // Search, filter, sort and paginate products
-
             String keyword = request.getParameter("keyword");
             String stockStatus = request.getParameter("stockStatus");
             String sortBy = request.getParameter("sortBy");
@@ -84,16 +88,17 @@ public class ProductServlet extends HttpServlet {
             }
 
             // Default stock status
-            if (stockStatus == null || stockStatus.isBlank()) {
+            if (stockStatus == null || stockStatus.trim().isEmpty()) {
                 stockStatus = "ALL";
             }
 
             // Default sorting
-            if (sortBy == null || sortBy.isBlank()) {
+            if (sortBy == null || sortBy.trim().isEmpty()) {
                 sortBy = "id";
             }
 
-            if (sortDirection == null || sortDirection.isBlank()) {
+            if (sortDirection == null
+                    || sortDirection.trim().isEmpty()) {
                 sortDirection = "DESC";
             }
 
@@ -145,12 +150,12 @@ public class ProductServlet extends HttpServlet {
     // Parse optional category/supplier ID
     private Long parseOptionalId(String value) {
 
-        if (value == null || value.isBlank()) {
+        if (value == null || value.trim().isEmpty()) {
             return null;
         }
 
         try {
-            long id = Long.parseLong(value);
+            long id = Long.parseLong(value.trim());
             return id > 0 ? id : null;
 
         } catch (NumberFormatException e) {
@@ -237,8 +242,7 @@ public class ProductServlet extends HttpServlet {
                 request.getParameter("id")
         );
 
-        Product product =
-                productService.getProductById(id);
+        Product product = productService.getProductById(id);
 
         if (product == null) {
 
@@ -269,8 +273,7 @@ public class ProductServlet extends HttpServlet {
         String name = request.getParameter("name");
         String sku = request.getParameter("sku");
 
-        String priceValue =
-                request.getParameter("price");
+        String priceValue = request.getParameter("price");
 
         String quantityValue =
                 request.getParameter("quantityInStock");
@@ -282,14 +285,19 @@ public class ProductServlet extends HttpServlet {
         String supplierValue =
                 request.getParameter("supplierId");
 
-        if (priceValue == null || quantityValue == null) {
+        if (priceValue == null || quantityValue == null
+                || priceValue.trim().isEmpty()
+                || quantityValue.trim().isEmpty()) {
+
             throw new IllegalArgumentException(
                     "Price and quantity are required"
             );
         }
 
-        if (categoryValue == null || categoryValue.isBlank()
-                || supplierValue == null || supplierValue.isBlank()) {
+        if (categoryValue == null
+                || categoryValue.trim().isEmpty()
+                || supplierValue == null
+                || supplierValue.trim().isEmpty()) {
 
             throw new IllegalArgumentException(
                     "Category and supplier are required"
@@ -327,13 +335,13 @@ public class ProductServlet extends HttpServlet {
         );
 
         // Add or update product
-        if (id == null || id.isBlank()) {
+        if (id == null || id.trim().isEmpty()) {
 
             productService.addProduct(product);
 
         } else {
 
-            product.setId(Long.parseLong(id));
+            product.setId(Long.parseLong(id.trim()));
 
             productService.updateProduct(product);
         }
